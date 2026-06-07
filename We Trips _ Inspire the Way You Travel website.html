@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<!-- saved from url=(0109)file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Trips | Inspire the Way You Travel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f4f6f8;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 32px;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: #fff;
+            margin-left: 22px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .hero {
+            height: 95vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('https://images.unsplash.com/photo-1549693578-d683be217e58') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .hero h2 {
+            font-size: 60px;
+            max-width: 900px;
+        }
+
+        .hero p {
+            font-size: 22px;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        .btn {
+            background: #ff9800;
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #e68900;
+        }
+
+        .sticky-cta {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #ff9800;
+            color: #fff;
+            padding: 16px 28px;
+            border-radius: 35px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+        }
+
+        section {
+            padding: 90px 70px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 55px;
+        }
+
+        /* Inspiration Categories */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .category {
+            background: #fff;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .category h3 {
+            margin-bottom: 12px;
+            font-size: 24px;
+        }
+
+        /* Packages */
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 28px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial {
+            background: #fff;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            font-size: 16px;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        /* Booking */
+        .form-box {
+            max-width: 700px;
+            margin: auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-box input,
+        .form-box select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        /* Trust */
+        .badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .badge {
+            background: #fff;
+            padding: 18px 32px;
+            border-radius: 40px;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            background: #203a43;
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .whatsapp {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: #25D366;
+            color: #fff;
+            padding: 18px;
+            border-radius: 50%;
+            font-size: 22px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+            section {
+                padding: 60px 25px;
+            }
+
+            .hero h2 {
+                font-size: 40px;
+            }
+        }
+
+        /* Social Icons */
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .socials a {
+            font-size: 22px;
+            color: #203a43;
+            background: #fff;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            text-decoration: none;
+        }
+
+        /* Buy buttons */
+        .buy {
+            margin-top: 15px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .buy a {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* Price */
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff9800;
+            margin-top: 10px;
+        }
+
+        /* Checkout */
+        .checkout {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Flights table */
+        .flights {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .flights th,
+        .flights td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .flights th {
+            background: #f0f0f0;
+        }
+    </style>
+    <link rel="stylesheet" href="./We Trips _ Inspire the Way You Travel website_files/all.min.css">
+    <script>
+        function convertCurrency() {
+            const rate = 278; // USD to PKR approx
+            const usd = document.getElementById('usd').value || 0;
+            document.getElementById('pkr').value = (usd * rate).toFixed(0);
+        }
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <h1>We Trips</h1>
+        <nav>
+            <a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#inspiration">Inspiration</a>
+            <a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#packages">Packages</a>
+            <a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#book">Book</a>
+            <a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h2>Inspiration First. Travel That Changes You.</h2>
+            <p>We Trips designs unforgettable journeys across the world — blending luxury, authenticity, and human
+                connection.</p>
+            <a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#packages" class="btn">Start Exploring</a>
+        </div>
+    </section>
+
+    <a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#book" class="sticky-cta">Book Your Dream Trip</a>
+
+    <section id="inspiration">
+        <h2 class="section-title">Find Your Travel Style</h2>
+        <div class="categories">
+            <div class="category">
+                <h3>🌿 Wellness Retreats</h3>
+                <p>Reconnect your mind, body, and soul.</p>
+            </div>
+            <div class="category">
+                <h3>🏛 Cultural Journeys</h3>
+                <p>Ancient cities, sacred traditions, and local stories.</p>
+            </div>
+            <div class="category">
+                <h3>🦁 Wildlife &amp; Safari</h3>
+                <p>Raw nature and unforgettable encounters.</p>
+            </div>
+            <div class="category">
+                <h3>🏖 Luxury Escapes</h3>
+                <p>Handpicked resorts and effortless comfort.</p>
+            </div>
+            <div class="category">
+                <h3>🍷 Culinary Travel</h3>
+                <p>Flavors, markets, and chef-led experiences.</p>
+            </div>
+            <div class="category">
+                <h3>💑 Honeymoons</h3>
+                <p>Romantic destinations crafted for two.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <h2 class="section-title">Premium Features That Impress</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>📸 Professional Photography</h3>
+                <p>Capture your memories with optional professional photoshoots.</p>
+            </div>
+            <div class="card">
+                <h3>🧘 Wellness &amp; Luxury Add-ons</h3>
+                <p>Spa, onsen, wellness retreats, and luxury upgrades.</p>
+            </div>
+            <div class="card">
+                <h3>🎟 Skip-the-Line Access</h3>
+                <p>Priority access to attractions and experiences.</p>
+            </div>
+            <div class="card">
+                <h3>👨‍👩‍👧 Family &amp; Group Deals</h3>
+                <p>Special discounts for families, couples, and groups.</p>
+            </div>
+            <div class="card">
+                <h3>🕒 Real-Time Flight Tracking</h3>
+                <p>Know your flight status and timings anytime.</p>
+            </div>
+            <div class="card">
+                <h3>🛡 Travel Insurance Assistance</h3>
+                <p>Optional travel insurance for stress-free journeys.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="packages">
+        <h2 class="section-title">Signature Experiences</h2>
+        <div class="packages">
+            <div class="card"><img src="./We Trips _ Inspire the Way You Travel website_files/photo-1549693578-d683be217e58">
+                <div class="card-content">
+                    <h3>Kyoto, Japan</h3>
+                    <p>Ancient temples and neon nights.</p>
+                    <div class="price">$2,300</div>
+                    <div class="buy"><a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#checkout" class="btn">Buy Now</a><a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#book" class="btn">Inquiry</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card"><img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad">
+                <div class="card-content">
+                    <h3>Amalfi Coast, Italy</h3>
+                    <p>Italian charm on dramatic cliffs.</p>
+                    <div class="price">$2,300</div>
+                    <div class="buy"><a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#checkout" class="btn">Buy Now</a><a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#book" class="btn">Inquiry</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card"><img src="./We Trips _ Inspire the Way You Travel website_files/photo-1516426122078-c23e76319801">
+                <div class="card-content">
+                    <h3>Serengeti Safari</h3>
+                    <p>Luxury lodges and wildlife.</p>
+                    <div class="price">$2,300</div>
+                    <div class="buy"><a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#checkout" class="btn">Buy Now</a><a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#book" class="btn">Inquiry</a>
+                    </div>
+                </div>
+            </div>
+            <div class="card"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
+                <div class="card-content">
+                    <h3>Bali Wellness Escape</h3>
+                    <p>Healing, yoga, and tropical calm.</p>
+                    <div class="price">$2,300</div>
+                    <div class="buy"><a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#checkout" class="btn">Buy Now</a><a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#book" class="btn">Inquiry</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stats">
+        <h2 class="section-title">We Trips in Numbers</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>12,000+</h3>
+                <p>Happy Travelers</p>
+            </div>
+            <div class="card">
+                <h3>45+</h3>
+                <p>Countries Covered</p>
+            </div>
+            <div class="card">
+                <h3>150+</h3>
+                <p>Travel Packages</p>
+            </div>
+            <div class="card">
+                <h3>98%</h3>
+                <p>Customer Satisfaction</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Traveler Stories</h2>
+        <div class="testimonials">
+            <div class="testimonial">“We Trips didn’t just plan a trip — they crafted a life memory.” — Sarah M.</div>
+            <div class="testimonial">“Every detail felt intentional and luxurious.” — Ahmed R.</div>
+            <div class="testimonial">“The best travel experience we’ve ever had.” — Emily K.</div>
+        </div>
+    </section>
+
+    <section id="why">
+        <h2 class="section-title">Why Choose We Trips</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>🌍 Personalized Trip Planning</h3>
+                <p>Trips designed exactly to your budget, time, and travel style.</p>
+            </div>
+            <div class="card">
+                <h3>🛂 Visa &amp; Documentation Help</h3>
+                <p>Guidance for visas, passports, and travel documents.</p>
+            </div>
+            <div class="card">
+                <h3>🧳 All-Inclusive Packages</h3>
+                <p>Flights, hotels, meals, transfers, and sightseeing included.</p>
+            </div>
+            <div class="card">
+                <h3>📞 24/7 Travel Manager</h3>
+                <p>Dedicated manager available anytime during your trip.</p>
+            </div>
+            <div class="card">
+                <h3>💳 Flexible Payments</h3>
+                <p>Pay in USD or PKR with installment-friendly options.</p>
+            </div>
+            <div class="card">
+                <h3>🔒 Secure &amp; Trusted</h3>
+                <p>No hidden charges, verified airlines, and trusted hotels.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="book">
+        <h2 class="section-title">Plan Your Journey</h2>
+        <div class="form-box">
+            <input type="text" placeholder="Full Name">
+            <input type="date">
+            <input type="number" placeholder="Number of Travelers">
+            <input type="text" placeholder="WhatsApp Number">
+            <select>
+                <option>USD</option>
+                <option>PKR</option>
+            </select>
+            <a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#" class="btn" style="width:100%;text-align:center;">Send Inquiry</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">What We Include in Every Trip</h2>
+        <div class="categories">
+            <div class="category">
+                <h3>✈️ Flights</h3>
+                <p>Economy &amp; Business class options with Fly Dubai, Emirates, PIA &amp; Blue Air.</p>
+            </div>
+            <div class="category">
+                <h3>🏨 Arrival &amp; Hotel</h3>
+                <p>Airport pickup, premium hotels, daily breakfast included.</p>
+            </div>
+            <div class="category">
+                <h3>🍽 Food</h3>
+                <p>Local &amp; international meals depending on destination.</p>
+            </div>
+            <div class="category">
+                <h3>🧑‍✈️ Onboard Hosting</h3>
+                <p>Professional cabin crew &amp; in-flight services handled by partner airlines.</p>
+            </div>
+            <div class="category">
+                <h3>🕘 24/7 Support</h3>
+                <p>Our travel managers are available 24 hours a day, 7 days a week.</p>
+            </div>
+            <div class="category">
+                <h3>🧾 Transparent Pricing</h3>
+                <p>No hidden charges — full cost breakdown before booking.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="airlines">
+        <h2 class="section-title">Our Airline Partners</h2>
+        <table class="flights">
+            <tbody><tr>
+                <th>Airline</th>
+                <th>Popular Routes</th>
+                <th>Avg Flight Hours</th>
+            </tr>
+            <tr>
+                <td>Emirates</td>
+                <td>Dubai → Europe / Asia</td>
+                <td>6–8 hrs</td>
+            </tr>
+            <tr>
+                <td>Fly Dubai</td>
+                <td>Dubai → Middle East</td>
+                <td>3–5 hrs</td>
+            </tr>
+            <tr>
+                <td>PIA</td>
+                <td>Pakistan → Domestic / Intl</td>
+                <td>1–7 hrs</td>
+            </tr>
+            <tr>
+                <td>Blue Air</td>
+                <td>Europe Routes</td>
+                <td>2–4 hrs</td>
+            </tr>
+        </tbody></table>
+    </section>
+
+    <section id="pakistan">
+        <h2 class="section-title">Explore Pakistan</h2>
+        <div class="packages">
+            <div class="card">
+                <div class="card-content">
+                    <h3>Hunza Valley</h3>
+                    <p>Flight: 1 hr | Ticket: from PKR 28,000</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>Skardu</h3>
+                    <p>Flight: 1.5 hrs | Ticket: from PKR 32,000</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>Murree</h3>
+                    <p>Road Trip | From Islamabad</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <h3>Swat</h3>
+                    <p>Flight + Road | Scenic valleys</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="timings">
+        <h2 class="section-title">Agency &amp; Flight Timings</h2>
+        <div class="categories">
+            <div class="category">
+                <h3>🏢 Office Hours</h3>
+                <p>Monday – Sunday<br>10:00 AM – 8:00 PM</p>
+            </div>
+            <div class="category">
+                <h3>✈️ Flight Check-in</h3>
+                <p>International: 3 hours before departure<br>Domestic: 1.5 hours before</p>
+            </div>
+            <div class="category">
+                <h3>🔁 Connecting Flights</h3>
+                <p>Minimum 2–4 hours between international transfers.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="checkout">
+        <h2 class="section-title">Checkout &amp; Price Calculator</h2>
+        <div class="checkout">
+            <input id="usd" type="number" placeholder="Price in USD" oninput="convertCurrency()">
+            <input id="pkr" type="number" placeholder="Price in PKR" readonly="">
+            <input type="text" placeholder="Full Name">
+            <input type="text" placeholder="WhatsApp Number">
+            <input type="email" placeholder="Email Address">
+            <a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#" class="btn" style="width:100%;text-align:center;">Confirm Booking</a>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Contact We Trips</h2>
+        <p style="text-align:center; max-width:800px; margin:auto;">
+            📧 Email: info@wetrips.com<br>
+            ☎ Phone / WhatsApp: +92 300 1234567<br><br>
+            Follow us on:</p>
+        <div class="socials"><a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#"><i class="fab fa-facebook-f"></i></a><a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#"><i class="fab fa-twitter"></i></a><a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#"><i class="fab fa-instagram"></i></a><a href="file:///C:/Users/Trend1%20Tech/OneDrive/Desktop/Lesson%201%20Activity%201/Lesson%202%20Activiy%202/index.html#"><i class="fab fa-tiktok"></i></a><a href="https://wa.me/923001234567"><i class="fab fa-whatsapp"></i></a></div>
+        <iframe src="./We Trips _ Inspire the Way You Travel website_files/maps.html" width="100%" height="350" style="border:0; margin-top:30px;"></iframe>
+    </section>
+
+    
+            </body></html>
